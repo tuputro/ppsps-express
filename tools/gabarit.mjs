@@ -7,7 +7,7 @@ const menu = [['exemple.html', 'Exemple'], ['travaux-couverts.html', 'Travaux co
 export const VERSION = '1';
 /* espaces insécables à la française, dans le texte visible seulement */
 const N = '\u00a0', F = '\u202f';
-const typo = h => { let dans = 0; return h.split(/(<[^>]*>)/).map(x => { if (x[0] === '<') { if (/^<(script|style|symbol|title)\b/i.test(x)) dans++; if (/^<\/(script|style|symbol|title)/i.test(x)) dans--; return x; } return dans ? x : x.replace(/« /g, '«' + N).replace(/ »/g, N + '»').replace(/ ([;?!])/g, F + '$1').replace(/ :/g, N + ':').replace(/(\d) (€|%|m\b|cm|kg|mm|jours|mois|heures|V\b|litres|ans|salariés|personnes|hommes|m²|pages)/g, '$1' + N + '$2').replace(/(\d) (\d{3})(?!\d)/g, '$1' + F + '$2').replace(/\b(e-mail|sous-œuvre)\b/g, '<span class="nw">$1</span>'); }).join(''); };
+const typo = h => { let dans = 0; return h.split(/(<[^>]*>)/).map(x => { if (x[0] === '<') { if (/^<(script|style|symbol|title)\b/i.test(x)) dans++; if (/^<\/(script|style|symbol|title)/i.test(x)) dans--; return x; } return dans ? x : x.replace(/« /g, '«' + N).replace(/ »/g, N + '»').replace(/ ([;?!])/g, N + '$1').replace(/ :/g, N + ':').replace(/(\d) (€|%|m\b|cm|kg|mm|jours|mois|heures|V\b|litres|ans|salariés|personnes|hommes|m²|pages)/g, '$1' + N + '$2').replace(/(\d) (\d{3})(?!\d)/g, '$1' + F + '$2').replace(/\b(e-mail|sous-œuvre)\b/g, '<span class="nw">$1</span>'); }).join(''); };
 export function page(o) {
   const js = ['config.js', ...(o.pdf ? ['kit/pdf.js'] : []), 'kit/kit.js', ...(o.base ? ['assets/data-risques.js', 'assets/data-metiers.js'] : []), ...(o.doc ? ['assets/doc.js'] : []), 'assets/site.js', ...(o.js || [])];
   const html = `<!doctype html>

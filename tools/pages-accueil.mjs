@@ -91,7 +91,7 @@ ${scene}
 <div class="large">
 <h2 data-reveal="right">Ce que vous téléchargez</h2>
 <p class="intro">Un PDF net, à imprimer ou à envoyer par e-mail, et des fiches prêtes pour le terrain. Voici de vraies pages, tirées de l’exemple fictif.</p>
-<ul class="places">${places.map(([im, t, x, r], i) => `<li data-reveal="${['scale', 'up'][i % 2]}" style="--d:${i % 4 * 80}ms"><img src="assets/img/${im}.webp" width="420" height="594" alt="" loading="lazy" style="--r:${r}deg"><h3>${t}</h3><p>${x}</p></li>`).join('')}</ul>
+<ul class="places">${places.map(([im, t, x, r], i) => `<li data-reveal="${['scale', 'up'][i % 2]}" style="--d:${i % 4 * 80}ms"><img src="assets/img/${im}.webp" width="420" height="594" alt="" fetchpriority="low" style="--r:${r}deg"><h3>${t}</h3><p>${x}</p></li>`).join('')}</ul>
 <p class="actions"><a class="k-btn" href="exemple.html">Voir les ${d.pages.length} pages de l’exemple</a></p>
 </div>
 </section>
@@ -119,7 +119,7 @@ ${scene}
 <tr><th scope="row">Prix</th><td data-l="Outil de l’OPPBTP">Gratuit</td><td data-l="PPSPS Express" class="nous">79 € par chantier</td><td data-l="Consultant">Sur devis</td></tr>
 <tr><th scope="row">Qui écrit les mesures</th><td data-l="Outil de l’OPPBTP">Vous, guidé étape par étape, avec un pré-remplissage à partir du plan général</td><td data-l="PPSPS Express" class="nous">Déjà rédigées par métier et par phase, vous adaptez</td><td data-l="Consultant">Le consultant, après visite ou échange</td></tr>
 <tr><th scope="row">Vos données</th><td data-l="Outil de l’OPPBTP">Enregistrées dans votre espace en ligne</td><td data-l="PPSPS Express" class="nous">Gardées sur votre appareil, sans compte</td><td data-l="Consultant">Transmises au consultant</td></tr>
-<tr><th scope="row">Pièces jointes</th><td data-l="Outil de l’OPPBTP">Le PPSPS</td><td data-l="PPSPS Express" class="nous">PPSPS, fiche secours, accueil, émargement, vérifications, courriers, fiches de terrain</td><td data-l="Consultant">Selon le devis</td></tr>
+<tr><th scope="row">Pièces jointes</th><td data-l="Outil de l’OPPBTP">Le PPSPS, à partager avec vos collègues</td><td data-l="PPSPS Express" class="nous">PPSPS, fiche secours, accueil, émargement, vérifications, courriers, fiches de terrain</td><td data-l="Consultant">Selon le devis</td></tr>
 <tr><th scope="row">Le bon choix si</th><td data-l="Outil de l’OPPBTP">Vous avez du temps et voulez l’avis d’un expert de l’OPPBTP</td><td data-l="PPSPS Express" class="nous">Vos travaux sont courants et le délai est court</td><td data-l="Consultant">Le chantier sort de l’ordinaire</td></tr>
 </tbody></table></div>
 </div>

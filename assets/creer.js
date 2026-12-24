@@ -142,6 +142,7 @@
   const fic = $('#importer'); fic.addEventListener('change', async () => { const f = fic.files[0]; if (!f) return; mettreDeCote(); const avant = JSON.parse(JSON.stringify(store.s)); try { if (f.size > 2e6) throw new Error('Ce fichier est trop gros pour être une sauvegarde.'); await store.importFile(f); ouvrir(store.s, 'Sauvegarde ouverte'); } catch (e) { store.replace(avant); K.toast(e instanceof SyntaxError ? 'Ce fichier n’est pas une sauvegarde lisible.' : e.message, 'bad'); } fic.value = ''; });
 
   /* ---------- arrivée : lien direct vers un métier, retour de paiement ---------- */
+  { const fi = K.ls.get('ppsps:fiche'); if (fi && !fi.pris && vide(store.s) && !plein((store.s.sec || {}).acces) && (plein(fi['ch.nom']) || plein(fi['ch.adresse']))) { const v = {}; Object.keys(fi).forEach(k => { if (/^(ch|sec|chef)\.\w+$/.test(k) && plein(fi[k])) K.set(v, k, fi[k]); }); if (plein(fi.sst0)) v.sst = [{ nom: fi.sst0, tel: fi.sst0t || '' }]; const p = propre(v); Object.keys(p).forEach(k => { store.s[k] = k === 'sst' ? p[k] : Object.assign({}, store.s[k], p[k]); }); store.touch(); K.ls.set('ppsps:fiche', Object.assign(fi, { pris: true })); K.toast('Votre fiche secours est reprise dans ce chantier'); } }
   suivre(); majNom(); vue('q');
   const u = new URL(location.href), met = u.searchParams.get('metier'); if (met && B.metiers[met] && vide(store.s)) { store.set('metiers', [met]); wiz.render(); }
   K.returning().then(j => { if (j) { S.attribuer(store.s.id); final(); } });

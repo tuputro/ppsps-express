@@ -42,6 +42,6 @@
     const pas = $$('[data-pas]', m), et = $$('[data-etage]', m); let vu = -2;
     const place = n => { if (n === vu) return; vu = n; et.forEach(e => e.classList.toggle('la', +e.dataset.etage <= n || (+e.dataset.etage === pas.length && n === pas.length - 1))); pas.forEach((p, i) => p.classList.toggle('la', i === n)); };
     if (K.calm) { place(pas.length - 1); pas.forEach(p => p.classList.add('la')); }
-    else { let tk = 0; const f = () => { tk = 0; const petit = innerWidth < 900, y = innerHeight * (petit ? .74 : .55); let n = -1; pas.forEach((p, i) => { if (p.getBoundingClientRect().top < y - (petit ? 0 : 40)) n = i; }); place(n); }; addEventListener('scroll', () => { if (!tk) tk = requestAnimationFrame(f); }, { passive: true }); addEventListener('resize', f); f(); }
+    else { let tk = 0; const f = () => { tk = 0; const petit = innerWidth < 760, y = innerHeight * (petit ? .74 : .55); let n = -1; pas.forEach((p, i) => { if (p.getBoundingClientRect().top < y - (petit ? 0 : 40)) n = i; }); place(n); }; addEventListener('scroll', () => { if (!tk) tk = requestAnimationFrame(f); }, { passive: true }); addEventListener('resize', f); f(); }
   }
 })();
