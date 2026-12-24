@@ -1,6 +1,7 @@
 /* PPSPS Express : le chantier vu de haut. Orange sécurité, béton, bitume, marquage blanc. Une seule famille, Archivo, étroite pour les cotes, large pour les titres. */
 :root{--orange:#ff6a13;--orange-f:#a83c00;--bitume:#23272b;--bitume-2:#3d464d;--beton:#e6e8e9;--beton-2:#cdd2d5;--beton-3:#b4bbbf;--blanc:#fff;
 --k-ink:var(--bitume);--k-muted:#535c63;--k-bg:#fff;--k-soft:#eef0f1;--k-line:#aab2b7;--k-accent:#23272b;--k-on:#fff;--k-bad:#b3261e;--k-r:3px;--k-font:"Archivo",system-ui,sans-serif;--k-head:var(--k-font);--marge:clamp(1rem,4vw,3.5rem)}
+.deux,.titre-in,.article,.f-in,.fiche-o,.metiers-in,.panneaux,.offres,.heros-in,.dalles a{grid-template-columns:minmax(0,1fr)}
 html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--blanc);color:var(--bitume);font:400 1.0625rem/1.58 var(--k-font);overflow-wrap:break-word}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -19,6 +20,7 @@ img,svg{max-width:100%}.illu{display:block;width:100%;height:auto}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.6rem;margin:1.6rem 0 0}
 .lien-f{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
 .cadre{border:3px solid var(--bitume);background:var(--beton);overflow:hidden}
+
 
 /* boutons : aplat orange, bande de chantier qui glisse dessous */
 .k-btn{background:var(--orange);border-color:var(--orange);color:var(--bitume);font-weight:750;font-stretch:106%;border-radius:3px;isolation:isolate}
@@ -166,3 +168,5 @@ main{overflow-x:clip}.nw{white-space:nowrap}
 .deux .boite+.boite{margin-top:0}.verdict .lien-b{padding:0}
 @media(max-width:700px){.t-outil .cadre{display:none}.t-outil .titre-in.duo>div:first-child{padding-bottom:1.6rem}}
 .eventail{display:none}@media(min-width:900px){.titre-in.ex{grid-template-columns:6fr 5fr;padding-bottom:0}.titre-in.ex>div:first-child{padding-bottom:3rem}.eventail{display:block;position:relative;height:320px;overflow:hidden;align-self:end;margin-inline:-3rem}.eventail img{position:absolute;top:44px;left:34%;width:250px;height:auto;border:3px solid var(--bitume);transform-origin:50% 130%;animation:eventail .9s var(--k-ease) both}.eventail img:nth-child(1){--a:13deg}.eventail img:nth-child(2){--a:2deg;animation-delay:.08s}.eventail img:nth-child(3){--a:-10deg;animation-delay:.16s}}@keyframes eventail{from{transform:translateY(90%) rotate(0)}to{transform:rotate(var(--a,0deg))}}
+html:not(.js) button.k-btn{display:none}@media(max-width:1000px){.js .menu{border-bottom:3px solid var(--bitume)}.menu a:last-of-type:not(.k-btn){border-bottom:0}}
+@media(max-width:520px){.prose .tab :is(th,td){padding:.6rem .45rem;font-size:.97rem;hyphens:auto}.prose .tab :is(th,td):first-child{padding-left:0}}
