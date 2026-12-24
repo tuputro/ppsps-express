@@ -7,7 +7,9 @@ const menu = [['exemple.html', 'Exemple'], ['travaux-couverts.html', 'Travaux co
 export const VERSION = '1';
 /* espaces insécables à la française, dans le texte visible seulement */
 const N = '\u00a0';
-const typo = h => { let dans = 0; return h.split(/(<[^>]*>)/).map(x => { if (x[0] === '<') { if (/^<(script|style|symbol|title)\b/i.test(x)) dans++; if (/^<\/(script|style|symbol|title)/i.test(x)) dans--; return x; } return dans ? x : x.replace(/« /g, '«' + N).replace(/ »/g, N + '»').replace(/ ([;?!])/g, N + '$1').replace(/ :/g, N + ':').replace(/(\d) (€|%|m\b|cm|kg|mm|jours|mois|heures|V\b|litres|ans|salariés|personnes|hommes|m²|pages)/g, '$1' + N + '$2').replace(/(\d) (\d{3})(?!\d)/g, '$1' + N + '$2').replace(/\b(e-mail|sous-œuvre)\b/g, '<span class="nw">$1</span>').replace(/([A-Za-zÀ-ÿ]+-(?:t-)?(?:ils?|elles?|on|je|vous|ce|nous))(?![\wÀ-ÿ-])/g, '<span class="nw">$1</span>'); }).join(''); };
+const typo = h => { let dans = 0; return h.split(/(<[^>]*>)/).map(x => { if (x[0] === '<') { if (/^<(script|style|symbol|title)\b/i.test(x)) dans++; if (/^<\/(script|style|symbol|title)/i.test(x)) dans--; return x; } return dans ? x : x.replace(/« /g, '«' + N).replace(/ »/g, N + '»').replace(/ ([;?!])/g, N + '$1').replace(/ :/g, N + ':').replace(/(\d) (€|%|m\b|cm|kg|mm|jours|mois|heures|V\b|litres|ans|salariés|personnes|hommes|m²|pages)/g, '$1' + N + '$2').replace(/(\d) (\d{3})(?!\d)/g, '$1' + N + '$2').replace(/(?<![\wÀ-ÿ-])(e-mail|sous-œuvre|tonnes-mètres|[LR]\d{4}(?:-\d+)+)(?![\wÀ-ÿ-])/g, '<span class="nw">$1</span>').replace(/([A-Za-zÀ-ÿ]+-(?:t-)?(?:ils?|elles?|on|je|vous|ce|nous))(?![\wÀ-ÿ-])/g, '<span class="nw">$1</span>'); }).join(''); };
+/* titres animés mot à mot : le découpage du kit perd les espaces insécables, on garde donc ces mots ensemble */
+const titres = h => h.replace(/(<h[12][^>]*data-split[^>]*>)([\s\S]*?)(<\/h[12]>)/g, (m, a, t, z) => a + t.split(/(<[^>]*>)/).map(x => (x[0] === '<' ? x : x.replace(/[^\s]+(?:\u00a0[^\s]+)+/g, '<span class="nw">$&</span>'))).join('') + z);
 export function page(o) {
   const js = ['config.js', ...(o.pdf ? ['kit/pdf.js'] : []), 'kit/kit.js', ...(o.base ? ['assets/data-risques.js', 'assets/data-metiers.js'] : []), ...(o.doc ? ['assets/doc.js'] : []), 'assets/site.js', ...(o.js || [])];
   const html = `<!doctype html>
@@ -60,7 +62,7 @@ ${js.map(s => `<script src="${s}"></script>`).join('\n')}
 </body>
 </html>
 `;
-  fs.writeFileSync(path.join(R, o.f), typo(html).replace(/<div class="tab">/g, '<div class="tab" tabindex="0" role="region" aria-label="Tableau">').replace(/[ \t]+\n/g, '\n').replace(/\n{2,}/g, '\n'));
+  fs.writeFileSync(path.join(R, o.f), titres(typo(html)).replace(/<div class="tab">/g, '<div class="tab" tabindex="0" role="region" aria-label="Tableau">').replace(/[ \t]+\n/g, '\n').replace(/\n{2,}/g, '\n'));
   return o;
 }
 export const faq = (qs, id = 'faq') => `<div class="faq" id="${id}">${qs.map(([q, r]) => `<details><summary><span>${q}</span><i aria-hidden="true"></i></summary><div class="faq-r">${r.replace(/<a (?![^>]*aria-label)([^>]*)>([^<]*)<\/a>/g, '<a $1 aria-label="$2">$2</a>')}</div></details>`).join('')}</div>`;

@@ -81,10 +81,10 @@ html:not(.js) .tete-in{flex-wrap:wrap;padding-block:.5rem}html:not(.js) .menu{fl
 
 /* parking : les pages rangées sur le bitume, vues de haut */
 .parking{padding:clamp(3.5rem,8vw,7rem) 0;background:var(--bitume);color:#fff}.parking .intro{color:#dfe3e5}.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:2.4rem 0;padding:0;list-style:none}
-.places li{padding:1.2rem clamp(.7rem,2vw,1.6rem) 1.6rem;border:solid #fff;border-width:5px 0 0 5px}.places li:nth-child(2n){border-right-width:5px}
+.places li{padding:1.2rem clamp(.7rem,2vw,1.6rem) 1.6rem;border:solid #fff;border-width:5px 0 0 5px}.places li:nth-child(2n){border-right-width:5px;padding-right:calc(clamp(.7rem,2vw,1.6rem) - 5px)}
 .places img{display:block;width:100%;height:auto;margin-bottom:1.1rem;transform:rotate(var(--r));box-shadow:7px 9px 0 rgb(0 0 0/.35);transition:transform .5s var(--k-ease),box-shadow .5s var(--k-ease)}.places li:hover img{transform:scale(1.045);box-shadow:16px 20px 0 rgb(0 0 0/.28)}.places p{margin:0;color:#dfe3e5;font-size:1rem;line-height:1.45}.places h3{text-wrap:wrap}
 .parking .k-btn::before{background:repeating-linear-gradient(115deg,var(--bitume) 0 10px,transparent 10px 20px)}.parking :focus-visible{outline-color:#fff;box-shadow:none}
-@media(min-width:900px){.places{grid-template-columns:repeat(4,minmax(0,1fr))}.places li:nth-child(2n){border-right-width:0}.places li:nth-child(4n){border-right-width:5px}}
+@media(min-width:900px){.places{grid-template-columns:repeat(4,minmax(0,1fr))}.places li:nth-child(2n){border-right-width:0;padding-right:clamp(.7rem,2vw,1.6rem)}.places li:nth-child(4n){border-right-width:5px;padding-right:calc(clamp(.7rem,2vw,1.6rem) - 5px)}}
 
 /* zone interdite */
 .zone{position:relative;border-inline:3px solid var(--bitume);background:var(--beton)}.ruban{height:26px;background:repeating-linear-gradient(115deg,var(--orange) 0 26px,#fff 26px 52px);border:3px solid var(--bitume);border-inline:0;background-size:200% 100%}.zone-in{padding:clamp(1.6rem,4vw,3.4rem) clamp(1.1rem,4vw,3.4rem)}

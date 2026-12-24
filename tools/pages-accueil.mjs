@@ -19,7 +19,7 @@ export function accueil(w, images) {
 </div>`.replace('4.500', '4.5');
 
   const etages = [
-    ['Renseignements généraux', 'Le chantier, les intervenants, vos dates, votre effectif, l’inspection commune. Et la liste des travaux à risques particuliers, avec un « concerné » ou « non concerné » écrit noir sur blanc.', 'R4532-63 et -65'],
+    ['Renseignements généraux', 'Le chantier, les intervenants, vos dates, votre effectif, l’inspection commune. Et la liste des travaux à risques particuliers, avec « concerné », « non concerné » ou « à préciser » en face de chacun.', 'R4532-63 et -65'],
     ['Secours et évacuation', 'Les numéros, l’adresse exacte à donner, l’accès des pompiers, le point de rendez-vous, les secouristes et l’hôpital.', 'R4532-67'],
     ['Hygiène et locaux', 'Vestiaires, eau, toilettes, repas : ce qui est prévu, à quel endroit et à partir de quel jour.', 'R4532-67'],
     ['Risques venus du site', 'La rue, la ligne électrique, l’école d’à côté, l’équipe qui travaille au-dessus de vous.', 'R4532-64, 1°'],

@@ -8,6 +8,7 @@
   S.neuf = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   S.dossiers = () => ls.get(LISTE) || {};
   S.nom = d => ((d.ch || {}).nom || '').trim() || 'Chantier sans nom';
+  S.court = (d, n = 60) => { const t = [...S.nom(d)]; return t.length > n ? t.slice(0, n - 1).join('').trim() + '…' : t.join(''); };
   S.ranger = d => { if (!d || !d.id) return; const all = S.dossiers(); all[d.id] = { maj: Date.now(), data: d }; ls.set(LISTE, all); };
   S.jeter = id => { const all = S.dossiers(); delete all[id]; ls.set(LISTE, all); };
 
@@ -31,12 +32,12 @@
   S.occupe = async (b, f) => { if (b._o) return; b._o = 1; b.classList.add('charge'); b.setAttribute('aria-busy', 'true'); try { await new Promise(r => setTimeout(r, 60)); const ok = await f(); b.classList.remove('charge'); if (ok !== false) { b.classList.add('fait'); setTimeout(() => b.classList.remove('fait'), 1800); } } finally { b.classList.remove('charge'); b.removeAttribute('aria-busy'); b._o = 0; } };
 
   /* espaces insécables devant la ponctuation double, dans les textes écrits par les scripts */
-  S.typo = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const v = n.nodeValue, x = v.replace(/ ([;?!:»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (€|pages|mois|jours)/g, '$1\u00a0$2'); if (x !== v) n.nodeValue = x; } };
+  S.typo = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const v = n.nodeValue, x = v.replace(/ ([;?!:»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (€|pages|mois|jours|volts|t\.m|m³|m(?![a-zà-ÿ]))/g, '$1\u00a0$2'); if (x !== v) n.nodeValue = x; } };
 
   /* onglets accessibles (flèches du clavier) */
   S.onglets = liste => { if (!liste) return; const t = $$('[role=tab]', liste), go = (b, foc) => { t.forEach(x => { const on = x === b, p = document.getElementById(x.getAttribute('aria-controls')); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; if (p) { const avant = p.hidden; p.hidden = !on; if (on && avant && !K.calm) $$('li', p).slice(0, 12).forEach((l, i) => l.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: i * 38, easing: 'cubic-bezier(.3,1.2,.5,1)', fill: 'backwards' })); } }); if (foc) b.focus(); };
     t.forEach((b, i) => { b.addEventListener('click', () => go(b)); b.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); go(t[(i + k + t.length) % t.length], true); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); go(t[e.key === 'Home' ? 0 : t.length - 1], true); } }); }); };
 
-  const prep = () => { S.accordeons(); S.onglets($('.choix-m')); const b = $('[data-menu]'), h = $('[data-header]'); if (b && h) new MutationObserver(() => h.classList.toggle('k-ouvert', b.getAttribute('aria-expanded') === 'true')).observe(b, { attributes: true, attributeFilter: ['aria-expanded'] }); };
+  const prep = () => { new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(n => { if (n.nodeName === 'DIALOG') S.typo(n); }))).observe(document.body, { childList: true }); S.accordeons(); S.onglets($('.choix-m')); const b = $('[data-menu]'), h = $('[data-header]'); if (b && h) new MutationObserver(() => h.classList.toggle('k-ouvert', b.getAttribute('aria-expanded') === 'true')).observe(b, { attributes: true, attributeFilter: ['aria-expanded'] }); };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', prep) : prep();
 })();
