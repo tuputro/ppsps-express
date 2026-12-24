@@ -33,7 +33,7 @@
 </header>
 <main id="contenu">
 <div class="barre"><div class="barre-in"><h1>Créer mon PPSPS</h1><p class="dossier">Chantier ouvert : <b id="dossier-nom">Nouveau chantier</b></p>
-<div class="outils-b"><button type="button" id="mes-chantiers">Mes chantiers</button><button type="button" id="exemple">Remplir avec un exemple</button><button type="button" id="exporter">Sauvegarder</button><label class="fich">Ouvrir une sauvegarde<input type="file" id="importer" accept=".json,application/json"></label></div></div></div>
+<div class="outils-b"><button type="button" id="mes-chantiers">Mes chantiers</button><div class="plus"><button type="button" class="plus-b" id="plus" aria-expanded="false" aria-controls="plus-l">Fichier et exemple</button><div class="plus-l" id="plus-l"><button type="button" id="exemple">Remplir avec un exemple</button><button type="button" id="exporter">Sauvegarder</button><label class="fich">Ouvrir une sauvegarde<input type="file" id="importer" accept=".json,application/json"></label></div></div></div></div></div>
 <noscript><p class="nojs">Le questionnaire a besoin de JavaScript, car tout se passe dans votre navigateur et rien n’est envoyé. Activez-le, ou regardez d’abord <a href="exemple.html">l’exemple complet</a> et la <a href="travaux-couverts.html">liste des travaux couverts</a>.</p></noscript>
 <div class="bascule" role="group" aria-label="Affichage"><button type="button" data-voir="q" aria-pressed="true">Questions</button><button type="button" data-voir="p" aria-pressed="false">Mon plan, <span data-pages>0</span> pages</button></div>
 <div id="atelier" class="atelier" data-vue="q">
