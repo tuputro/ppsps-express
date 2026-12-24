@@ -13,6 +13,7 @@
   const fdate = P.date = d => ((d && K.date(d)) || '').replace(/^1 /, '1er ');
   const adr = P.adresse = o => [o && o.adresse, [o && o.cp, o && o.ville].filter(Boolean).join(' ')].filter(plein).join(', ');
   const uniq = a => [...new Set(a)];
+  const ins = t => (typeof t === 'string' ? t.replace(/ ([;:?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (m|cm|mA|V|kg|t\.m|m²|m³|dB|litres|mois|jours|heures|minutes|ans|personnes?|pages)(?![a-zà-ÿ])/g, '$1\u00a0$2').replace(/(\d) (\d{3})(?!\d)/g, '$1\u00a0$2') : t);
   const lignes = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
   const enum_ = a => a.filter(Boolean).map((t, i) => (i && !/^(EPI|PIR|SST)/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t)).join(', ');
   const pl = (n, un, des) => `${n} ${n > 1 ? des : un}`;
@@ -75,7 +76,7 @@
   P.prods = s => calc(P.autoProd(s), s.prodPlus, s.prodMoins, B.produits);
   P.autoForm = s => uniq(['accueil', 'sst', ...P.phasesOf(s).flatMap(p => p.h), ...P.mats(s).flatMap(m => B.materiels[m].h || [])]).filter(k => B.formations[k]);
   P.autoRp = s => { const ph = P.phasesOf(s), k = ph.flatMap(p => p.k), r = ph.flatMap(p => p.r.map(x => x[0])), env = s.env || [], o = []; if (k.includes('h3')) o.push('h3'); if (k.includes('ens')) o.push('ens'); if (r.some(x => ['silice', 'bois', 'bio'].includes(x))) o.push('chim'); if (k.includes('elecnu')) o.push('elecnu'); if (env.includes('eau')) o.push('noy'); if (k.includes('pref')) o.push('pref'); return o; };
-  P.rps = s => (Array.isArray(s.rp) ? s.rp : P.autoRp(s)).filter(k => P.RP[k]);
+  P.rps = s => calc(P.autoRp(s), s.rpPlus, s.rpMoins, P.RP);
   P.simple = s => { const c = s.ch || {}; return c.type === 'simplifie' || (c.type === '?' && String(c.cat) === '3'); };
   P.titre = s => (P.simple(s) ? 'PPSPS simplifié' : 'PPSPS');
   P.lot = s => { const c = s.ch || {}; return plein(c.lot) ? c.lot.trim() : (s.metiers || []).map(k => (B.metiers[k] || {}).lot).filter(Boolean).join(', '); };
@@ -107,7 +108,10 @@
       h1: (d, t) => { const y = d.y; d.path([['M', d.m.l, y], ['L', d.m.l + d.W - 62, y], ['L', d.m.l + d.W - 80, y + 30], ['L', d.m.l, y + 30], ['Z']], { fill: BIT }); d.path([['M', d.m.l + d.W - 58, y], ['L', d.m.l + d.W, y], ['L', d.m.l + d.W, y + 30], ['L', d.m.l + d.W - 76, y + 30], ['Z']], { fill: OR }); d.str(t, d.m.l + 12, y + 20, { size: d.fit(t, d.W - 100, 14, true, 10), bold: true, color: '#ffffff' }); d.y = y + 42; },
       header: (d, p) => { une(d, val(e.nom, 'Entreprise'), d.m.l, 40, 220, { size: 8.5, bold: true, min: 8.5 }); const t = `${titre} : ${val(c.nom, 'chantier')}`; let u = Doc.clean(t).replace(/\n/g, ' '); while (u.length > 1 && d.textWidth(u, 8.5) > 270) u = u.slice(0, -2) + '…'; d.str(u.replace(/…+$/, '…'), p.w - d.m.r, 40, { size: 8.5, align: 'right', color: GRIS }); d.line(d.m.l, 50, p.w - d.m.r, 50, { color: OR, lw: 1.5 }); },
       footer: (d, p, n, t) => { d.str(`Version ${court(d, val(c.version, '1'), 60, { size: 8 }, 1)} du ${fdate(c.dateDoc || K.today())}`, d.m.l, p.h - 28, { size: 8, color: GRIS }); d.str(`${n} / ${t}`, p.w - d.m.r, p.h - 28, { size: 8, align: 'right', color: GRIS }); } });
-    const table = d.table; d.table = t => table.call(d, Object.assign({ headFill: '#3d464d' }, t)); return d; };
+    /* espaces insécables devant la ponctuation double et les unités, partout dans le document */
+    const cel = c => (c && typeof c === 'object' ? Object.assign({}, c, { text: ins(c.text) }) : ins(c)), F = {}; ['text', 'block', 'measure', 'table', 'list', 'callout'].forEach(m => { F[m] = d[m]; });
+    ['text', 'block', 'measure'].forEach(m => { d[m] = (t, ...a) => F[m].call(d, ins(t), ...a); }); d.list = (l, o) => F.list.call(d, l.filter(Boolean).map(ins), o); d.callout = (a, b, o) => F.callout.call(d, ins(a), ins(b), o);
+    d.table = t => F.table.call(d, Object.assign({ headFill: '#3d464d' }, t, { rows: t.rows.map(r => Object.assign(r.map(cel), { minH: r.minH })) })); return d; };
 
   /* ---------- le plan ---------- */
   P.make = (s, mark) => { const a = build(s, mark, null), pg = {}; a.outline.forEach(e => { if (pg[e.s] === undefined) pg[e.s] = e.page + 1; }); return build(s, mark, { pg, list: a.outline }); };

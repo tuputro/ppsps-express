@@ -60,12 +60,12 @@ ${js.map(s => `<script src="${s}"></script>`).join('\n')}
 </body>
 </html>
 `;
-  fs.writeFileSync(path.join(R, o.f), typo(html).replace(/[ \t]+\n/g, '\n').replace(/\n{2,}/g, '\n'));
+  fs.writeFileSync(path.join(R, o.f), typo(html).replace(/<div class="tab">/g, '<div class="tab" tabindex="0" role="region" aria-label="Tableau">').replace(/[ \t]+\n/g, '\n').replace(/\n{2,}/g, '\n'));
   return o;
 }
-export const faq = (qs, id = 'faq') => `<div class="faq" id="${id}">${qs.map(([q, r]) => `<details><summary><span>${q}</span><i aria-hidden="true"></i></summary><div class="faq-r">${r}</div></details>`).join('')}</div>`;
+export const faq = (qs, id = 'faq') => `<div class="faq" id="${id}">${qs.map(([q, r]) => `<details><summary><span>${q}</span><i aria-hidden="true"></i></summary><div class="faq-r">${r.replace(/<a (?![^>]*aria-label)([^>]*)>([^<]*)<\/a>/g, '<a $1 aria-label="$2">$2</a>')}</div></details>`).join('')}</div>`;
 const nu = h => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 export const ldFaq = qs => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map(([q, r]) => ({ '@type': 'Question', name: nu(q), acceptedAnswer: { '@type': 'Answer', text: nu(r) } })) });
 export const texte = nu;
 /* liens vers les textes officiels */
-export const art = (a, t) => `<a class="src" href="https://code.travail.gouv.fr/code-du-travail/${a.toLowerCase()}">${t || a}</a>`;
+export const art = (a, t) => `<a class="src" href="https://code.travail.gouv.fr/code-du-travail/${a.toLowerCase()}"${t && t.length > 14 ? '' : ` aria-label="Code du travail, ${t && !/^[LR]\d/.test(t) ? t : 'article ' + (t || a)}"`}>${t || a}</a>`;
